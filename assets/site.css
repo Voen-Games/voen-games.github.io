@@ -102,12 +102,12 @@ body.g-pcs .g-hero::before{content:"";position:absolute;inset:0;opacity:.06;poin
 
 /* ---------- screenshot carousel ---------- */
 .carousel{position:relative;padding:34px 0 30px}
-.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+.track{display:flex;justify-content:safe center;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
   padding:6px max(20px,calc((100% - 1080px)/2 + 20px)) 14px;scroll-padding-inline:20px;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:none;scroll-snap-align:center;margin:0;height:440px;border-radius:28px;overflow:hidden;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .slide.shot img{display:block;height:100%;width:auto;max-width:none}
-.slide.feat{width:248px;padding:26px 22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;
+.slide.feat{width:220px;height:220px;padding:24px 22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;
   background:linear-gradient(165deg,color-mix(in srgb,var(--g-bg) 80%,#fff 20%) 0%,var(--g-bg) 55%,var(--g-bg-2) 100%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 18px 40px rgba(0,0,0,.35)}
 .slide.feat .big{font:600 76px/0.95 var(--display);color:var(--g-accent);letter-spacing:-.01em}
@@ -124,6 +124,7 @@ body.g-pcs .g-hero::before{content:"";position:absolute;inset:0;opacity:.06;poin
 .arrow{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font:700 18px/1 var(--text);display:none}
 .arrow:hover{background:rgba(255,255,255,.16)}
 @media (hover:hover) and (min-width:720px){.arrow{display:inline-flex;align-items:center;justify-content:center}}
+.carousel.fits .car-ui,.carousel.fits .swipe-hint{display:none}
 .swipe-hint{text-align:center;margin:10px 0 0;color:rgba(255,255,255,.5);font-size:13px}
 @media (hover:hover) and (min-width:720px){.swipe-hint{display:none}}
 
@@ -193,5 +194,5 @@ body.home .site-footer{border-top:1px solid var(--navy-line)}
   .g-icon{width:144px;height:144px}
   .story{padding:36px 40px}
   .slide{height:500px}
-  .slide.feat{width:280px}
+  .slide.feat{width:240px;height:240px}
 }

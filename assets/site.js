@@ -64,6 +64,8 @@
       current = best;
       if (dots) for (var j = 0; j < dots.children.length; j++) dots.children[j].setAttribute('aria-current', j === best ? 'true' : 'false');
     }
+    function fits() { car.classList.toggle('fits', track.scrollWidth <= track.clientWidth + 2); }
+    window.addEventListener('resize', fits);
     var raf;
     track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
     window.addEventListener('resize', mark);
@@ -81,6 +83,7 @@
       if (dots && dots.lastChild) dots.removeChild(dots.lastChild);
       mark();
     });
+    fits();
     mark();
   }
 })();
