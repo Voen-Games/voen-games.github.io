@@ -1,28 +1,91 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-title-en="VOENGAMES — small, handmade mobile games" data-title-tr="VOENGAMES — küçük, el yapımı mobil oyunlar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VOENGAMES</title>
-<meta name="description" content="VOENGAMES — independent mobile games.">
-<link rel="icon" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Figtree:wght@400;600;700&display=swap">
+<title>VOENGAMES — small, handmade mobile games</title>
+<meta name="description" content="VOENGAMES is an independent studio making small, handmade mobile games: Kerf: Wood Puzzle and Pixel Construction Sim.">
+<link rel="canonical" href="https://voen-games.github.io/">
+<meta name="theme-color" content="#222C48">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VOENGAMES">
+<meta property="og:title" content="VOENGAMES — small, handmade mobile games">
+<meta property="og:description" content="VOENGAMES is an independent studio making small, handmade mobile games: Kerf: Wood Puzzle and Pixel Construction Sim.">
+<meta property="og:url" content="https://voen-games.github.io/">
+<meta property="og:image" content="https://voen-games.github.io/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The VOENGAMES V logo on deep navy">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('voen-lang')||((navigator.language||'').toLowerCase().indexOf('tr')===0?'tr':'en');if(l==='tr')document.documentElement.lang='tr'}catch(e){}</script>
+<script src="assets/site.js" defer></script>
 </head>
-<body>
-<header class="top"><div class="wrap"><a class="brand" href=""><img src="assets/voengames-logo.png" alt="">VOENGAMES</a>
-<nav><a href="kerf/">Kerf</a><a href="kerf/privacy.html">Privacy</a></nav></div></header>
-<section class="hero"><div class="wrap">
-<h1 style="margin:0"><img src="assets/voengames-logo.png" alt="VOENGAMES" style="width:200px;height:200px"></h1>
-<p>Small, calm, handmade mobile games.</p>
-</div></section>
-<main><div class="wrap">
-<p class="section-title">GAMES</p>
-<a class="card" href="kerf/"><img src="assets/kerf-icon.png" alt="Kerf app icon"><div>
-<span class="eyebrow">WOOD PUZZLE</span><h2>Kerf</h2>
-<p>Push the plank, cut it where it sticks, fit every piece. Nothing goes to waste.</p>
-<span class="pill">Coming soon to Google Play</span></div></a>
-</div></main>
-<footer><div class="wrap"><span>© 2026 VOENGAMES</span><span><a href="kerf/privacy.html">Privacy Policy</a> · <a href="kerf/gizlilik.html">Gizlilik Politikası</a> · <a href="mailto:voenngames@gmail.com">voenngames@gmail.com</a></span></div></footer>
+<body class="home">
+<div class="home-screen">
+<header class="topbar"><div class="wrap">
+<a class="back" href="https://www.instagram.com/voenngames/" rel="noopener">@voenngames</a>
+<div class="lang-switch" role="group" aria-label="Language / Dil"><button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="tr" aria-pressed="false">TR</button></div>
+</div></header>
+<main class="home-hero">
+<img class="home-logo" src="assets/voengames-logo.png" alt="" width="480" height="480">
+<h1 class="wordmark latin">VOENGAMES</h1>
+<p class="tagline"><span class="en">An independent studio making small, handmade mobile games.</span><span class="tr" lang="tr">Küçük, el yapımı mobil oyunlar yapan bağımsız bir stüdyo.</span></p>
+
+<section class="phone-screen" aria-labelledby="games-label">
+<h2 class="screen-label" id="games-label"><span class="en">GAMES</span><span class="tr" lang="tr">OYUNLAR</span></h2>
+<ul class="apps">
+<!-- One <li class="app"> per game, newest first. Badge: class="badge live" or class="badge soon". -->
+<li class="app"><a href="pixelconstruction/">
+<img src="assets/pixelconstruction-icon.png" alt="" width="84" height="84">
+<span class="app-name">Pixel Construction Sim</span>
+<span class="badge soon"><span class="en">Coming soon</span><span class="tr" lang="tr">Yakında</span></span>
+</a></li>
+<li class="app"><a href="kerf/">
+<img src="assets/kerf-icon.png" alt="" width="84" height="84">
+<span class="app-name">Kerf</span>
+<span class="badge live"><span class="en">On Google Play</span><span class="tr" lang="tr">Google Play'de</span></span>
+</a></li>
+</ul>
+</section>
+</main>
+</div>
+<footer class="site-footer"><div class="wrap">
+<div class="f-grid">
+<div class="f-brand">
+<a class="brand" href="./"><img src="assets/voengames-logo.png" alt="" width="30" height="30">VOENGAMES</a>
+<p><span class="en">An independent studio making small, handmade mobile games.</span><span class="tr" lang="tr">Küçük, el yapımı mobil oyunlar yapan bağımsız bir stüdyo.</span></p>
+</div>
+<nav aria-label="Games">
+<h2><span class="en">Games</span><span class="tr" lang="tr">Oyunlar</span></h2>
+<ul>
+<li><a href="pixelconstruction/">Pixel Construction Sim</a></li>
+<li><a href="kerf/"><span class="en">Kerf: Wood Puzzle</span><span class="tr" lang="tr">Kerf: Ahşap Bulmaca</span></a></li>
+</ul>
+</nav>
+<nav aria-label="Privacy">
+<h2><span class="en">Privacy</span><span class="tr" lang="tr">Gizlilik</span></h2>
+<ul>
+<li><span class="sub">Pixel Construction Sim</span><br><a href="pixelconstruction/privacy.html">Privacy Policy</a> · <a href="pixelconstruction/gizlilik.html" lang="tr">Gizlilik</a></li>
+<li><span class="sub">Kerf</span><br><a href="kerf/privacy.html">Privacy Policy</a> · <a href="kerf/gizlilik.html" lang="tr">Gizlilik</a></li>
+</ul>
+</nav>
+<div>
+<h2><span class="en">Contact</span><span class="tr" lang="tr">İletişim</span></h2>
+<ul>
+<li><a href="https://www.instagram.com/voenngames/" rel="noopener">Instagram · @voenngames</a></li>
+<li><a href="mailto:voenngames@gmail.com">voenngames@gmail.com</a></li>
+</ul>
+</div>
+</div>
+<p class="f-copy">© 2026 VOENGAMES</p>
+</div></footer>
 </body>
 </html>
