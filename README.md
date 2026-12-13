@@ -15,44 +15,23 @@ This is the source of the VOENGAMES studio website. It is published with **GitHu
 
 ```
 /
-├── index.html          Home: full-screen navy, logo + wordmark, games as an app-icon grid
-├── 404.html            "Page not found" page (GitHub Pages uses it automatically)
+├── index.html          Studio home page: hero + "GAMES" list (one card per game)
 ├── favicon.ico         Site icon (browsers also look for it at the root)
 ├── app-ads.txt         AdMob authorized-seller file (shared by ALL games, see below)
 ├── .nojekyll
 ├── README.md           This file
 ├── assets/
-│   ├── site.css        Shared styles for every page
-│   ├── site.js         EN/TR switch + screenshot carousel (no libraries)
-│   ├── fonts/          Fredoka + Figtree, self-hosted (no Google Fonts request)
-│   ├── og/             Social share images, 1200×630 JPG (home.jpg, <slug>.jpg)
-│   ├── shots/          Game screenshots for the carousels (<slug>-1.webp, …)
-│   ├── voengames-logo.png   VOENGAMES V logo, transparent (for dark backgrounds)
-│   ├── apple-touch-icon.png, favicon.png
-│   └── <slug>-icon.png      Game icon, 512×512 (one per game)
-├── pixelconstruction/  Pixel Construction Sim (same three files as kerf/)
+│   ├── site.css        Shared styles for every page (colours, card, doc page, footer)
+│   ├── voengames-logo.png   VOENGAMES V logo, transparent (orange + white, for dark backgrounds)
+│   ├── favicon.png
+│   ├── kerf-icon.png        Game icon (one <slug>-icon.png per game)
+│   └── pixelconstruction-icon.png
+├── pixelconstruction/     Pixel Construction Sim (same three files as kerf/)
 └── kerf/               One folder per game. The folder name is the game's "slug"
-    ├── index.html      Game page: hero + status, carousel, pitch / how to play / why you'll love it / follow
+    ├── index.html      Game page: card, Google Play button, about, privacy, support
     ├── privacy.html    Privacy Policy (English)
     └── gizlilik.html   Privacy Policy (Turkish)
 ```
-
-## English / Turkish
-
-- Home and game pages contain both languages. Mark text with `class="en"` or `class="tr"`; the EN/TR button shows one and hides the other. English shows by default; Turkish is chosen automatically when the phone is set to Turkish, and the choice is remembered. `?lang=tr` in a link forces Turkish.
-- The tab title comes from `data-title-en` / `data-title-tr` on `<html>`.
-- Privacy pages stay as two separate files (`privacy.html`, `gizlilik.html`), because their URLs are used in Play Console and AdMob.
-- ⚠️ Fredoka has no **İ, ş, ğ, Ş, Ğ**. In Turkish, headings switch to Figtree automatically. Game names stay in Fredoka (`class="latin"`).
-
-## Screenshot carousel
-
-Each game page has a swipeable carousel. Right now it shows designed "feature" slides. To add real screenshots, put the images in `assets/shots/` and add one line per image at the top of `<div class="track">`:
-
-```html
-<figure class="slide shot"><img src="../assets/shots/kerf-1.webp" alt="Cutting a curved plank" loading="lazy"></figure>
-```
-
-Any aspect ratio works (portrait or landscape); slides are 440 px tall on phones and 500 px on desktop. A missing image is hidden automatically. Keep each file under ~300 KB (WebP or JPG).
 
 ## Studio details (use them exactly as written)
 
@@ -67,11 +46,18 @@ Any aspect ratio works (portrait or landscape); slides are 440 px tall on phones
 
 ## Design tokens (`assets/site.css`)
 
-- **Brand:** navy `#222C48` → deep navy `#151B2E` (home background, footer), orange gradient `#FFB25B` → `#FF6E5A` (from the logo; "On Google Play" badge).
-- **Content:** cream `#EEF4EE` (page background), surface `#F8FBF6` (cards), ink `#2C3B37`, dim `#56685F`, label `#C2672A`, line `#D4E2D9`.
-- **Per-game theme:** `body.g-kerf` (green `#2F4A44`, wood `#E2A86C`) and `body.g-pcs` (dark brown `#2B231D`, yellow `#F7B928`). A new game gets its own `body.g-<name>` block with `--g-bg`, `--g-bg-2`, `--g-accent`.
-- **Fonts:** Fredoka 600 (display, game names) and Figtree (body, Turkish headings), self-hosted in `assets/fonts/`.
-- **Components:** `.app` (home icon), `.badge.live` / `.badge.soon`, `.status`, `.play-btn`, `.carousel` / `.slide`, `.story` (sections), `.steps`, `.loves`, `.chip`, `.doc` (privacy text), `.box`, `.lang`.
+- **Colours:**
+  - navy `#2E3A50` (header and hero)
+  - cream `#EEF4EE` (page background)
+  - surface `#F8FBF6` (cards)
+  - ink `#2C3B37` (text)
+  - dim `#56685F` (secondary text)
+  - accent `#EE9D5F` (orange pill/button)
+  - label `#C2672A` (orange label text)
+  - line `#D4E2D9`
+- **Fonts:** Fredoka 600 (headings, game names) and Figtree 400/600/700 (body), from Google Fonts.
+  ⚠️ Fredoka does not have the Turkish letters **İ, ş, ğ, Ş, Ğ**. Do not use Fredoka in Turkish headings; use Figtree instead.
+- **Components:** `.card` (game card), `.pill` (orange label/button), `.doc` (text page), `.box` (highlighted note), `.lang` (EN/TR language switch).
 
 ## Games
 
@@ -80,9 +66,9 @@ Any aspect ratio works (portrait or landscape); slides are 440 px tall on phones
 | Pixel Construction Sim | `pixelconstruction/` | `com.voengames.pixelconstructionsim` | https://play.google.com/store/apps/details?id=com.voengames.pixelconstructionsim | Coming soon (no store link on the page yet) |
 | Kerf: Wood Puzzle (TR store name: *Kerf: Ahşap Bulmaca*) | `kerf/` | `com.voengames.kerf` | https://play.google.com/store/apps/details?id=com.voengames.kerf | Live (published November 2026) |
 
-Pixel Construction Sim details: Unity 6, Android only, expected on Google Play in early December 2026, 23 missions + Free Roam, 4 machines, AdMob interstitials between missions only (no rewarded, no banner), UMP consent form (Settings → Privacy & ads), no accounts, progress and Free Roam world saved on the device only, EN/TR/DE/FR, target audience 13+.
+Pixel Construction Sim details: Unity 6, Android only, 23 missions + Free Roam, 4 machines, AdMob interstitials between missions only (no rewarded, no banner), UMP consent form (Settings → Privacy & ads), no accounts, progress and Free Roam world saved on the device only, EN/TR/DE/FR, target audience 13+.
 
-When it goes live: in `pixelconstruction/index.html` replace the "Coming soon" block with the Google Play button (copy it from `kerf/index.html`, change the link), change the status to `class="status live"` with "On Google Play" / "Google Play'de"; on the home page change its badge to `class="badge live"`; update the share image (`assets/og/pixelconstruction.jpg`) and the status above.
+When it goes live: add the store link to the card and button, change the pill to "Now on Google Play", and update the status above.
 
 Kerf details: Unity 6, Android only, 100 levels, AdMob (rewarded hint + interstitial between levels), UMP consent form, no accounts, progress saved on the device only, PEGI 3, target audience 13+.
 
@@ -94,24 +80,26 @@ Pick a slug: short, lowercase, no spaces or Turkish characters, e.g. `blokz`.
 
 1. **Game folder:** Copy the `kerf/` folder and rename it to `<slug>/`.
 2. **`<slug>/index.html`:**
-   - Change the `<title>`, `data-title-en/tr`, description, the Open Graph tags (`og:title`, `og:description`, `og:url`, `og:image`, canonical) and `body class="game g-<name>"`.
-   - Change the hero (icon, name, subtitle, status), the carousel slides and the four story sections, in EN and TR.
-   - Google Play link: `https://play.google.com/store/apps/details?id=<package>` (no `&hl=`). Before the game is on the store, use the "Coming soon" block from `pixelconstruction/index.html` instead of the button.
-   - Add a share image `assets/og/<slug>.jpg` (1200×630).
+   - Change the title, description, game name, eyebrow (genre label), "About the game" text (EN + TR) and feature bullets.
+   - Change the Google Play link to `https://play.google.com/store/apps/details?id=<package>` (no `&hl=`, so each user sees the store page in their own language).
+   - Before the game is on the store: remove the `href` from the card and button, and write "Coming soon to Google Play" in the pill.
+   - Update the nav links (`../<slug>/`, `../<slug>/privacy.html`).
 3. **Icon:** Add `assets/<slug>-icon.png`, a 512×512 PNG, the same image as the Play Store icon.
 4. **Privacy pages (`<slug>/privacy.html` and `gizlilik.html`):**
    - Change the game name, effective date, and the list of data the game stores on the device.
    - Section 3 (Advertising) must list **only the services the game actually uses**. If the game has no ads, remove that section. If it uses another SDK (Firebase Analytics, Unity Ads, Play Games Services, in-app purchases…), add it with a link to that SDK's privacy policy.
    - The privacy policy must match the Play Console **Data safety** form and the **Ads** declaration.
-5. **Home page (`index.html`):** in `<ul class="apps">` copy one `<li class="app">…</li>` and add the new game, newest first. Badge: `badge live` "On Google Play" or `badge soon` "Coming soon" (EN + TR).
-6. **Footer:** the footer is the same on every page. Add the new game under "Games" and its two privacy links under "Privacy" on **every** page (home, 404, each game page, each privacy page).
+5. **Home page (`index.html`):** In the `GAMES` section, copy the Kerf card (`<a class="card" …>…</a>`) and add the new game, newest game first. The card links to `<slug>/`. The pill reads "Now on Google Play" or "Coming soon to Google Play".
+6. **Footer:** The footer on every page currently links to Kerf's privacy pages. When there is a second game:
+   - On the home page, change the footer to a general link ("Games & privacy" → each game page).
+   - On each game's pages, link the footer to that game's own privacy pages.
 7. **`app-ads.txt`:** One file covers all the studio's apps on the same AdMob account, so **do not change it** for a new game. Add a new line only if you add a different ad network or a different AdMob account. The format is one line per seller:
    `google.com, pub-1794413594033516, DIRECT, f08c47fec0942fa0`
 8. **Play Console (for the new app):**
    - Privacy policy URL: `https://voen-games.github.io/<slug>/privacy.html`
    - Store settings → Website: `https://voen-games.github.io` (domain only, no path). AdMob looks for `app-ads.txt` on this domain.
 9. **AdMob:** Create a new app and ad units for the new game. Once the game is on the store, link it with *Add app store*. Choose **add to the existing AdMob app** (not "create a new app"), otherwise the app ID inside the game will not match. app-ads.txt verification usually finishes within 24 hours.
-10. **Check:** After uploading, open `/`, `/<slug>/`, `/<slug>/privacy.html` and `/<slug>/gizlilik.html` on a phone. Check the links, the EN/TR switch, the Turkish characters and the width at 400 px. Test the share preview with a link in WhatsApp or https://www.opengraph.xyz.
+10. **Check:** After uploading, open `/`, `/<slug>/`, `/<slug>/privacy.html` and `/<slug>/gizlilik.html` on a phone. Check the links, the Turkish characters and the width at 400 px.
 
 ## Small notes
 
