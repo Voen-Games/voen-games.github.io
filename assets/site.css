@@ -196,3 +196,5 @@ body.home .site-footer{border-top:1px solid var(--navy-line)}
   .slide{height:500px}
   .slide.feat{width:240px;height:240px}
 }
+
+@media (max-width:700px){.slide.shot{height:auto;width:88vw;align-self:center}.slide.shot img{width:100%;height:auto}}
